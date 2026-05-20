@@ -8,11 +8,14 @@
   --color-parchment-100: #f7f0e6;
   --color-parchment-200: #ede5d0;
   --color-parchment-300: #ddd0b4;
+  --color-parchment-400: #c8b896;
 
   --color-ink-900: #1a1714;
   --color-ink-800: #2d2926;
   --color-ink-700: #4a433e;
+  --color-ink-600: #62574f;
   --color-ink-500: #7d736b;
+  --color-ink-400: #a09489;
   --color-ink-300: #b5a99f;
 
   --color-gold-400: #d4a843;
@@ -25,14 +28,9 @@
   --color-sacred-red: #b91c1c;
 }
 
-*, *::before, *::after {
-  box-sizing: border-box;
-}
+*, *::before, *::after { box-sizing: border-box; }
 
-html {
-  -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
-}
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 
 body {
   background-color: var(--color-parchment-100);
@@ -42,11 +40,43 @@ body {
   margin: 0;
 }
 
-/* Beautiful serif for scripture */
+/* ── Seasonal art backgrounds ──────────────────────────────────────── */
+body[data-season="advent"] {
+  background: linear-gradient(160deg, #f0e8f8 0%, #f7f0e6 40%);
+}
+body[data-season="christmas"] {
+  background: linear-gradient(160deg, #fffbeb 0%, #fdf6ee 50%, #f7f0e6 100%);
+}
+body[data-season="lent"] {
+  background: linear-gradient(160deg, #f2eff8 0%, #f7f0e6 50%);
+}
+body[data-season="holy-week"] {
+  background: linear-gradient(160deg, #fdf2f8 0%, #f7f0e6 60%);
+}
+body[data-season="easter"] {
+  background: linear-gradient(160deg, #fffff0 0%, #fef9ec 40%, #f7f0e6 100%);
+}
+body[data-season="pentecost"] {
+  background: linear-gradient(160deg, #fff5f5 0%, #fff1eb 40%, #f7f0e6 100%);
+}
+body[data-season="ordinary"] {
+  background: linear-gradient(160deg, #f0f7f2 0%, #f7f0e6 50%);
+}
+
+/* Seasonal accents on the passage card header */
+[data-season="advent"] .season-accent    { background: linear-gradient(135deg, #4c1d95, #6d28d9); }
+[data-season="christmas"] .season-accent { background: linear-gradient(135deg, #b45309, #d97706); }
+[data-season="lent"] .season-accent      { background: linear-gradient(135deg, #5b21b6, #7c3aed); }
+[data-season="holy-week"] .season-accent { background: linear-gradient(135deg, #6b21a8, #9333ea); }
+[data-season="easter"] .season-accent    { background: linear-gradient(135deg, #a16207, #d97706); }
+[data-season="pentecost"] .season-accent { background: linear-gradient(135deg, #b91c1c, #dc2626); }
+[data-season="ordinary"] .season-accent  { background: linear-gradient(135deg, #14532d, #15803d); }
+
+/* ── Typography ─────────────────────────────────────────────────────── */
 .scripture-text {
   font-family: var(--font-serif);
-  font-size: clamp(1.1rem, 2.5vw, 1.35rem);
-  line-height: 1.85;
+  font-size: clamp(1.1rem, 2.5vw, 1.3rem);
+  line-height: 1.9;
   letter-spacing: 0.01em;
   color: var(--color-ink-900);
 }
@@ -54,43 +84,44 @@ body {
 .reflection-text {
   font-family: var(--font-sans);
   font-size: clamp(0.95rem, 2vw, 1.05rem);
-  line-height: 1.8;
+  line-height: 1.85;
   color: var(--color-ink-700);
 }
 
-/* Gold divider */
+/* ── Card surface ───────────────────────────────────────────────────── */
+.card-surface {
+  background: white;
+  border-radius: 1rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05), 0 4px 16px rgba(0,0,0,0.04);
+}
+
+/* ── Gold divider ───────────────────────────────────────────────────── */
 .gold-divider {
   height: 1px;
   background: linear-gradient(to right, transparent, var(--color-gold-500), transparent);
   margin: 1.5rem 0;
 }
 
-/* Subtle texture on cards */
-.card-surface {
-  background: white;
-  border-radius: 1rem;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.04);
-}
-
-/* Fade in animation */
+/* ── Animations ─────────────────────────────────────────────────────── */
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(12px); }
   to   { opacity: 1; transform: translateY(0); }
 }
 
-.fade-up {
-  animation: fadeUp 0.5s ease-out forwards;
-}
-
+.fade-up { animation: fadeUp 0.5s ease-out forwards; }
 .fade-up-delay-1 { animation-delay: 0.1s; opacity: 0; }
 .fade-up-delay-2 { animation-delay: 0.2s; opacity: 0; }
 .fade-up-delay-3 { animation-delay: 0.35s; opacity: 0; }
+.fade-up-delay-4 { animation-delay: 0.45s; opacity: 0; }
 
-/* Pulse for loading */
 @keyframes shimmer {
   0%   { opacity: 0.4; }
   50%  { opacity: 0.8; }
   100% { opacity: 0.4; }
 }
-
 .shimmer { animation: shimmer 1.5s ease-in-out infinite; }
+
+/* ── Scrollbar ──────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--color-parchment-300); border-radius: 3px; }

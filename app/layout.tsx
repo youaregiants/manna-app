@@ -18,14 +18,15 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: "Manna — Daily Scripture",
-  description: "A daily Bible passage and reflection for Christians and Catholics around the world.",
-  keywords: ["bible", "scripture", "daily gospel", "catholic", "christian", "faith", "reflection"],
+  description: "Your daily bread from the Word. A daily Bible passage and reflection for Christians and Catholics around the world.",
+  keywords: ["bible", "scripture", "daily gospel", "catholic", "christian", "faith", "reflection", "lectionary"],
   openGraph: {
     title: "Manna — Daily Scripture",
     description: "Your daily bread from the Word.",
     type: "website",
   },
   manifest: "/manifest.json",
+  appleWebApp: { capable: true, statusBarStyle: "default", title: "Manna" },
 };
 
 export const viewport: Viewport = {
@@ -37,7 +38,23 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${playfair.variable} ${inter.variable}`}>
-      <body>{children}</body>
+      <head>
+        <link rel="apple-touch-icon" href="/icon-192.png" />
+      </head>
+      <body>
+        {children}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              if ('serviceWorker' in navigator) {
+                window.addEventListener('load', function() {
+                  navigator.serviceWorker.register('/sw.js').catch(function() {});
+                });
+              }
+            `,
+          }}
+        />
+      </body>
     </html>
   );
 }
